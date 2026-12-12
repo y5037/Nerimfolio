@@ -1,8 +1,60 @@
 import { FrontendData } from "@/types/landing";
 
-export const frontendProject: FrontendData[] = [
+export const liveProductsProject: FrontendData[] = [
   {
     id: 1,
+    category: "live_products",
+    logoDefaultImg: "/images/home/frontendSection/logo/gloit.svg",
+    logoActiveImg: "/images/home/frontendSection/logo/gloitActive.svg",
+    thumbnailImg: "/images/home/frontendSection/thumbnail/gloit.jpg",
+    keyword: [
+      "end_to_end_solo",
+      "next.js_16",
+      "typescript",
+      "neon_postgres",
+      "server_actions",
+    ],
+    title: "gloit",
+    description:
+      "NEXT 16 · Server Actions 기반 블로그 마케팅 올인원 SaaS 플랫폼",
+    diveInLink: "https://gloit-kr.vercel.app/",
+  },
+  {
+    id: 2,
+    category: "live_products",
+    logoDefaultImg: "/images/home/frontendSection/logo/catchrank.svg",
+    logoActiveImg: "/images/home/frontendSection/logo/catchrankActive.svg",
+    thumbnailImg: "/images/home/frontendSection/thumbnail/catchrank.jpg",
+    keyword: ["team_project", "next.js", "typescript", "zustand", "rn_webview"],
+    title: "catchrank",
+    description:
+      "NEXT App Router · 공용 결제 아키텍처·정산 백오피스 고도화 광고·리워드 플랫폼",
+    diveInLink: "https://m.catchrank.co.kr/",
+  },
+  {
+    id: 3,
+    category: "live_products",
+    logoDefaultImg: "/images/home/frontendSection/logo/deokhugam.svg",
+    logoActiveImg: "/images/home/frontendSection/logo/deokhugamActive.svg",
+    thumbnailImg: "/images/home/frontendSection/thumbnail/deokhugam.jpg",
+    keyword: [
+      "frontend_lead",
+      "next.js_15",
+      "typescript",
+      "zustand",
+      "react_hook_form",
+    ],
+    title: "deokhugam",
+    description: "NEXT 15 · 커서 무한스크롤·OCR 기반 도서 리뷰 표준 클라이언트",
+    diveInLink: "https://deokhugam.vercel.app/",
+    githubLink: "https://github.com/Deokhugam/Deokhugam",
+  },
+];
+
+export const builtFromScratchProject: FrontendData[] = [
+  {
+    id: 1,
+    category: "built_from_scratch",
     logoDefaultImg: "/images/home/frontendSection/logo/albaform.svg",
     logoActiveImg: "/images/home/frontendSection/logo/albaformActive.svg",
     thumbnailImg: "/images/home/frontendSection/thumbnail/albaform.png",
@@ -20,6 +72,7 @@ export const frontendProject: FrontendData[] = [
   },
   {
     id: 2,
+    category: "built_from_scratch",
     logoDefaultImg: "/images/home/frontendSection/logo/pandamarket.svg",
     logoActiveImg: "/images/home/frontendSection/logo/pandamarketActive.svg",
     thumbnailImg: "/images/home/frontendSection/thumbnail/pandamarket.png",
@@ -37,17 +90,19 @@ export const frontendProject: FrontendData[] = [
   },
   {
     id: 3,
+    category: "built_from_scratch",
     logoDefaultImg: "/images/home/frontendSection/logo/globalnomad.svg",
     logoActiveImg: "/images/home/frontendSection/logo/globalnomadActive.svg",
     thumbnailImg: "/images/home/frontendSection/thumbnail/globalnomad.png",
     keyword: ["team_project", "next.js", "typescript", "react_query"],
     title: "Global Nomad",
-    description: "NEXT App Router · CSR 기반 체험 예약 플랫폼",
+    description: "NEXT App Router · CSR 기반 액티비티 체험 예약 플랫폼",
     diveInLink: "https://globalnomad-t2.vercel.app/",
     githubLink: "https://github.com/T2-GlobalNomad/GlobalNomad",
   },
   {
     id: 4,
+    category: "built_from_scratch",
     logoDefaultImg: "/images/home/frontendSection/logo/taskify.svg",
     logoActiveImg: "/images/home/frontendSection/logo/taskifyActive.svg",
     thumbnailImg: "/images/home/frontendSection/thumbnail/taskify.png",
@@ -65,6 +120,7 @@ export const frontendProject: FrontendData[] = [
   },
   {
     id: 5,
+    category: "built_from_scratch",
     logoDefaultImg: "/images/home/frontendSection/logo/rolling.svg",
     logoActiveImg: "/images/home/frontendSection/logo/rollingActive.svg",
     thumbnailImg: "/images/home/frontendSection/thumbnail/rolling.png",

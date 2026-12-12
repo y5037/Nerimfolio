@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>이력서 및 경력기술서 - 윤혜림</title>
+    <style>
+      @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+
+      :root {
+        --ink: #0f172a;
+        --text: #334155;
+        --muted: #64748b;
+        --faint: #94a3b8;
+        --line: #e2e8f0;
+        --soft: #f8fafc;
+        --accent: #1d4ed8;
+        --accent-soft: #eff6ff;
+      }
+
+      @page {
+        size: A4;
+        margin: 13mm 14mm;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          "Pretendard",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        color: var(--text);
+        font-size: 10pt;
+        line-height: 1.55;
+        background: #fff;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* 화면에서 열었을 때 A4 용지처럼 보이도록 */
+      @media screen {
+        html {
+          background: #e5e7eb;
+        }
+        body {
+          max-width: 210mm;
+          margin: 24px auto;
+          padding: 13mm 14mm;
+          box-shadow: 0 2px 16px rgba(15, 23, 42, 0.12);
+        }
+        .page-break {
+          margin: 13mm -14mm;
+          border-top: 10px solid #e5e7eb;
+        }
+      }
+
+      .page-break {
+        break-before: page;
+      }
+
+      strong {
+        color: var(--ink);
+        font-weight: 650;
+      }
+
+      code {
+        font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+        font-size: 0.88em;
+        color: #1e293b;
+        background: #f1f5f9;
+        border-radius: 3px;
+        padding: 0.5px 2px;
+        margin: 0 1px;
+        white-space: nowrap;
+      }
+
+      /* ---------- Header ---------- */
+      header.profile {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 16px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .profile h1 {
+        font-size: 24pt;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      .profile .role {
+        margin-top: 5px;
+        font-size: 11pt;
+        font-weight: 600;
+        color: var(--accent);
+        letter-spacing: -0.01em;
+      }
+
+      .profile .role span {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .contact {
+        display: grid;
+        grid-template-columns: auto 160px;
+        column-gap: 10px;
+        row-gap: 2px;
+        font-size: 9pt;
+      }
+
+      .contact dt {
+        color: var(--muted);
+        font-weight: 600;
+        text-align: right;
+      }
+
+      .contact dd {
+        color: var(--ink);
+        border-bottom: 1px dashed #cbd5e1;
+      }
+
+      /* Key metrics */
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin: 12px 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--soft);
+      }
+
+      .metric {
+        padding: 7px 12px;
+        border-left: 1px solid var(--line);
+      }
+
+      .metric:first-child {
+        border-left: 0;
+      }
+
+      .metric b {
+        display: block;
+        font-size: 15pt;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+
+      .metric b small {
+        font-size: 9pt;
+        font-weight: 700;
+        margin-left: 1px;
+      }
+
+      .metric span {
+        font-size: 8.5pt;
+        color: var(--muted);
+      }
+
+      /* ---------- Section ---------- */
+      section {
+        margin-bottom: 15px;
+      }
+
+      h2.section-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5pt;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        margin-bottom: 9px;
+      }
+
+      h2.section-title::before {
+        content: "";
+        width: 4px;
+        height: 12px;
+        background: var(--accent);
+        border-radius: 1px;
+      }
+
+      h2.section-title::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+
+      h2.section-title small {
+        font-size: 9pt;
+        font-weight: 500;
+        color: var(--muted);
+        text-transform: none;
+        letter-spacing: 0;
+      }
+
+      /* Summary */
+      .summary p {
+        font-size: 10pt;
+        color: var(--text);
+      }
+
+      .summary p + p {
+        margin-top: 5px;
+      }
+
+      .summary .lead {
+        font-size: 10.5pt;
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      /* Skills */
+      .skills {
+        display: grid;
+        grid-template-columns: 118px 1fr;
+        row-gap: 4px;
+      }
+
+      .skills dt {
+        font-weight: 700;
+        color: var(--ink);
+        font-size: 9.5pt;
+      }
+
+      .skills dd {
+        color: var(--text);
+      }
+
+      /* ---------- Experience ---------- */
+      .exp-block {
+        margin-bottom: 13px;
+      }
+
+      .exp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+
+      .exp-title {
+        font-size: 12pt;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+
+      .exp-sub {
+        font-size: 9.5pt;
+        font-weight: 600;
+        color: var(--muted);
+        margin-left: 6px;
+      }
+
+      .exp-period {
+        flex-shrink: 0;
+        font-size: 9pt;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .project {
+        margin: 0 0 11px;
+        padding: 8px 0 0 12px;
+        border-left: 2px solid var(--line);
+        break-inside: avoid;
+      }
+
+      .project-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 4px;
+      }
+
+      .project-name {
+        font-size: 11pt;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .project-name em {
+        font-style: normal;
+        color: var(--accent);
+      }
+
+      .project-desc {
+        font-size: 9.5pt;
+        font-weight: 500;
+        color: var(--muted);
+        margin-left: 4px;
+      }
+
+      .project-period {
+        flex-shrink: 0;
+        font-size: 9pt;
+        color: var(--muted);
+      }
+
+      .stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+        margin-bottom: 6px;
+      }
+
+      .stack span {
+        font-size: 8.5pt;
+        font-weight: 500;
+        color: #475569;
+        background: #fff;
+        border: 1px solid var(--line);
+        padding: 0 5px;
+        border-radius: 3px;
+        line-height: 1.6;
+      }
+
+      ul.bullets {
+        list-style: none;
+      }
+
+      ul.bullets li {
+        position: relative;
+        padding-left: 11px;
+        margin-bottom: 3.5px;
+      }
+
+      ul.bullets li::before {
+        content: "";
+        position: absolute;
+        left: 1px;
+        top: 0.68em;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--faint);
+      }
+
+      ul.bullets li:last-child {
+        margin-bottom: 0;
+      }
+
+      .sub-block {
+        break-inside: avoid;
+      }
+
+      /* Education */
+      .edu {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        row-gap: 3px;
+        column-gap: 12px;
+      }
+
+      .edu .date {
+        color: var(--muted);
+        font-size: 9pt;
+        text-align: right;
+      }
+
+      .edu .detail {
+        color: var(--muted);
+        margin-left: 4px;
+      }
+
+      /* ---------- Troubleshooting (Page 3) ---------- */
+      header.ts-header {
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .ts-header .eyebrow {
+        font-size: 9pt;
+        font-weight: 700;
+        color: var(--accent);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .ts-header h1 {
+        font-size: 18pt;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+        margin-top: 2px;
+      }
+
+      .ts-header p {
+        font-size: 9.5pt;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .case {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        margin-bottom: 11px;
+        break-inside: avoid;
+        overflow: hidden;
+      }
+
+      .case-head {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        padding: 8px 12px;
+        background: var(--soft);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .case-no {
+        flex-shrink: 0;
+        font-size: 8.5pt;
+        font-weight: 800;
+        color: #fff;
+        background: var(--accent);
+        border-radius: 3px;
+        padding: 0 6px;
+        line-height: 1.7;
+      }
+
+      .case-title {
+        flex: 1;
+        font-size: 10.8pt;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .case-meta {
+        flex-shrink: 0;
+        font-size: 9pt;
+        color: var(--muted);
+      }
+
+      .case-body {
+        display: grid;
+        grid-template-columns: 38px 1fr;
+        row-gap: 5px;
+        column-gap: 8px;
+        padding: 9px 12px 10px;
+      }
+
+      .label {
+        align-self: start;
+        margin-top: 1.5px;
+        font-size: 8.5pt;
+        font-weight: 700;
+        text-align: center;
+        border-radius: 3px;
+        line-height: 1.75;
+      }
+
+      .label-ctx {
+        background: #fef2f2;
+        color: #b91c1c;
+      }
+      .label-act {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .label-res {
+        background: #f0fdf4;
+        color: #15803d;
+      }
+
+      .case-body .res {
+        color: var(--ink);
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= PAGE 1 ================= -->
+    <header class="profile">
+      <div>
+        <h1>윤혜림</h1>
+        <div class="role">
+          Frontend / Product Engineer <span>· 총 웹 경력 3년 9개월</span>
+        </div>
+      </div>
+      <dl class="contact">
+        <dt>Phone</dt>
+        <dd>&nbsp;</dd>
+        <dt>Email</dt>
+        <dd>&nbsp;</dd>
+        <dt>GitHub</dt>
+        <dd>&nbsp;</dd>
+        <dt>Portfolio</dt>
+        <dd>&nbsp;</dd>
+      </dl>
+    </header>
+
+    <div class="metrics">
+      <div class="metric">
+        <b>150<small>+</small></b><span>퍼블리싱한 상용 화면</span>
+      </div>
+      <div class="metric">
+        <b>1,014<small>커밋</small></b><span>주력 서비스 고도화</span>
+      </div>
+      <div class="metric">
+        <b>95<small>화면</small></b><span>신규 SaaS 단독 구축</span>
+      </div>
+      <div class="metric">
+        <b>418<small>개</small></b><span>자동화 테스트 구축</span>
+      </div>
+    </div>
+
+    <section class="summary">
+      <h2 class="section-title">Summary</h2>
+      <p class="lead">
+        웹퍼블리셔로 다진 웹 표준·반응형·접근성 기반 위에, 주력 서비스
+        고도화부터 신규 SaaS 0-to-1 단독 런칭까지 완수한 프로덕트
+        엔지니어입니다.
+      </p>
+      <p>
+        웹퍼블리셔(2년 6개월)로 150개 이상의 상용 화면을 구축했고, AI 도구에
+        의존하지 않는 순수 코드 설계로 상태 관리와 비동기 아키텍처를
+        체화했습니다. 프로덕션에서는
+        <strong>결제·정산 멱등성 방어, 동시성 제어(PostgreSQL 권고 잠금), 모바일
+          웹뷰(iOS/Android) 브릿지 예외 처리, 비동기 폴링 및 DB 전송 병목
+          최적화</strong>
+        등 비즈니스 리스크와 직결되는 핵심 문제를 직접 해결합니다.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Core Competencies</h2>
+      <dl class="skills">
+        <dt>Frontend</dt>
+        <dd>
+          TypeScript, React 19, Next.js (App/Pages Router, Server Actions),
+          Zustand, TanStack Query, React Hook Form, Zod
+        </dd>
+        <dt>UI &amp; WebView</dt>
+        <dd>
+          Tailwind CSS, Ant Design, 시맨틱 마크업, 웹 접근성(ARIA), 크로스
+          브라우징, iOS/Android WebView 브릿지 대응
+        </dd>
+        <dt>Backend &amp; Infra</dt>
+        <dd>
+          PostgreSQL (Neon Postgres, pg_advisory_xact_lock, 증분 동기화),
+          Vercel, Claude/Gemini API, Solapi
+        </dd>
+        <dt>Engineering</dt>
+        <dd>
+          결제·정산 멱등성(Idempotency-Key) 방어, 비동기 폴링·캐싱 최적화, 공통
+          훅 추상화, 자동화 테스트(418개 구축)
+        </dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2 class="section-title">Work Experience</h2>
+
+      <div class="exp-block">
+        <div class="exp-header">
+          <div>
+            <span class="exp-title">(주)엠플리파이</span>
+            <span class="exp-sub">Frontend Developer</span>
+          </div>
+          <div class="exp-period">2025.10 – 재직 중 (1년 3개월)</div>
+        </div>
+
+        <!-- 글로잇 -->
+        <div class="project">
+          <div class="project-head">
+            <div>
+              <span class="project-name"><em>글로잇</em> Gloit</span>
+              <span class="project-desc"
+                >신규 SaaS 0-to-1 단독 주도 · Product Engineer</span
+              >
+            </div>
+            <span class="project-period">2026.11 – 2026.12</span>
+          </div>
+          <div class="stack">
+            <span>Next.js 16</span><span>React 19</span
+            ><span>TypeScript 5.9</span><span>Tailwind CSS 4</span
+            ><span>Ant Design 5</span><span>Neon Postgres</span
+            ><span>Vercel</span><span>Claude/Gemini API</span
+            ><span>Solapi</span>
+          </div>
+          <ul class="bullets">
+            <li>
+              <strong>프로덕트 전체 아키텍처 단독 구축</strong> — 광고주·블로거·운영자
+              95개 화면, 32개 서버 규칙 모듈, 418개 자동화 테스트 단독
+              설계·구축.
+            </li>
+            <li>
+              <strong>플랫폼 어뷰징 및 정산 안전장치</strong> — 직거래
+              연락처/계좌 마스킹, 블로거 단가 직렬화 차단, 24시간 미수락 자동
+              환불 파이프라인 구현.
+            </li>
+            <li>
+              <strong>동시성 제어 및 DB 병목 해소</strong> — PostgreSQL 권고
+              잠금(<code>pg_advisory_xact_lock</code>)으로 동시 요청 4건 정합성
+              및 5xx 에러 0건 검증. <code>store_changes</code> 기반 증분
+              동기화로 DB 전송량 병목 해결.
+            </li>
+            <li>
+              <strong>AI·블로그 연동 파이프라인</strong> — 비동기 AI 원고 생성
+              폴링, 네이버 블로그 태그 API(<code>BlogTagListInfo</code>) 병합
+              검수, 모바일 딥링크(<code>naverblog2://</code>) 구현 및 피드백
+              21건 중 20건 당일 반영.
+            </li>
+          </ul>
+        </div>
+
+        <!-- 캐치랭크 -->
+        <div class="project">
+          <div class="project-head">
+            <div>
+              <span class="project-name"
+                ><em>캐치랭크</em> CatchRank Mobile &amp; Admin</span
+              >
+              <span class="project-desc">주력 프로덕션 고도화 및 백오피스</span>
+            </div>
+            <span class="project-period">2025.10 – 2026.10</span>
+          </div>
+          <div class="stack">
+            <span>Next.js</span><span>React</span><span>TypeScript</span
+            ><span>Zustand</span><span>TanStack Query</span
+            ><span>Danal PG</span><span>iOS/Android WebView</span>
+          </div>
+          <ul class="bullets">
+            <li>
+              <strong>결제·UI 대규모 모듈화 (1,014커밋)</strong> — 19+개 상품
+              페이지의 300~800줄 중복 Danal PG 결제 로직을 공용
+              훅(<code>usePaymentManager</code>,
+              <code>useCartPaymentManager</code>)으로 통합. 29개 상품 탭·카드를
+              <code>campaignCardConfigs</code> 단일 컴포넌트로 통합하고,
+              <code>Zustand</code>+<code>useLayoutEffect</code> 탐색 상태
+              복원·13개 상품 재구매 프리필 구현.
+            </li>
+            <li>
+              <strong>정산·환불 백오피스 및 멱등성 방어</strong> — 지갑 가상계좌
+              충전(<code>NOTIURL</code>)·출금·관리자
+              환불(<code>RefundModal</code>) 구축 및 HTTP 상태별(4xx 키 재생성
+              vs 5xx 키 유지) <code>Idempotency-Key</code> 방어 설계.
+            </li>
+            <li>
+              <strong>iOS WebView 예외 및 비동기 최적화</strong> — 결제 복귀
+              Race Condition 해결(<code>removePaidItems</code> 분리), 외부
+              브라우저(<code>OPEN_EXTERNAL_LINK</code>) Base64 엑셀 다운로드
+              경로 구축, 블로그 분석기 V2(재귀 <code>setTimeout</code> 폴링,
+              <code>rAF</code> 보간, <code>acknowledgedJobId</code> Stale 차단)
+              및 법정동 API 10페이지 <code>Promise.all</code> 병렬화·캐싱.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <section>
+      <h2 class="section-title">
+        Previous Experience <small>Web Publishing</small>
+      </h2>
+
+      <div class="exp-block sub-block">
+        <div class="exp-header">
+          <div>
+            <span class="exp-title">(주)비셀로</span>
+            <span class="exp-sub">웹퍼블리셔</span>
+          </div>
+          <div class="exp-period">2022.06 – 2023.06 (1년 1개월)</div>
+        </div>
+        <ul class="bullets">
+          <li>
+            레거시 PHP(그누보드) <strong>100+ 화면</strong> 마크업 재정비 및
+            모바일 우선(Mobile-First) 반응형 웹 전면 리뉴얼 수행.
+          </li>
+          <li>
+            주요 브라우저 크로스 브라우징 검증, WAI-ARIA 웹 접근성 확보 및 태국
+            현지 팀 협업을 통한 다국어 화면 산출.
+          </li>
+        </ul>
+      </div>
+
+      <div class="exp-block sub-block">
+        <div class="exp-header">
+          <div>
+            <span class="exp-title">(주)트래블리맵</span>
+            <span class="exp-sub">웹퍼블리셔</span>
+          </div>
+          <div class="exp-period">2020.09 – 2022.02 (1년 6개월)</div>
+        </div>
+        <ul class="bullets">
+          <li>
+            React 웹앱(트래블리맵) 및 모바일 웹앱(홈트스튜디오, 키톡)
+            <strong>50+ 화면</strong> 시맨틱 마크업·반응형 UI 구현.
+          </li>
+          <li>
+            Flutter(팬사인) 모바일 앱 화면 퍼블리싱 및 프론트엔드 개발팀
+            컴포넌트 연동을 위한 마크업 가이드 제작.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">
+        Key Engineering Projects <small>순수 코드 기반 아카이브</small>
+      </h2>
+
+      <div class="exp-block sub-block">
+        <div class="exp-header">
+          <div>
+            <span class="exp-title">덕후감 Deokhugam</span>
+            <span class="exp-sub">Frontend Lead · 83커밋</span>
+          </div>
+          <div class="exp-period">2025.09 – 2025.10</div>
+        </div>
+        <div class="stack">
+          <span>Next.js 15.5</span><span>React 19</span><span>TypeScript</span
+          ><span>Zustand</span><span>React Hook Form</span><span>Zod</span>
+        </div>
+        <ul class="bullets">
+          <li>
+            백엔드 수강생 API 검증용 표준 클라이언트 단독 개발. 제네릭 커서 무한
+            스크롤(<code>useInfiniteScroll&lt;T, P&gt;</code>), 해상도별 열 수
+            산출(<code>useResponsiveLimit</code>),
+            <code>DelayedLoader</code> 직접 구현.
+          </li>
+          <li>
+            RHF+Zod 등록/수정 단일 폼 통합(<code>isEdit</code>), 바코드 ISBN OCR
+            연동 및 400/405/409/413 에러 UI 분기,
+            <code>zustand persist</code> 하이드레이션 보호
+            라우트(<code>isInitialized</code>) 구축.
+          </li>
+        </ul>
+      </div>
+
+      <div class="exp-block sub-block">
+        <div class="exp-header">
+          <div>
+            <span class="exp-title">알바폼 Albaform</span>
+            <span class="exp-sub">팀장 · Frontend Developer</span>
+          </div>
+          <div class="exp-period">2025.04 – 2025.06</div>
+        </div>
+        <div class="stack">
+          <span>Next.js</span><span>TypeScript</span><span>TanStack Query</span
+          ><span>Zustand</span>
+        </div>
+        <ul class="bullets">
+          <li>
+            팀원 이탈 후 아키텍처 재정비 및 <strong>8개 도메인 완수</strong>.
+            <code>HydrationBoundary</code> SSR/CSR 통합,
+            <code>IntersectionObserver</code> 무한 스크롤, Optimistic UI,
+            LocalStorage 임시저장 구현.
+          </li>
+        </ul>
+      </div>
+
+      <div class="exp-block sub-block">
+        <div class="exp-header">
+          <div>
+            <span class="exp-title">판다마켓 &amp; 글로벌 노마드</span>
+            <span class="exp-sub">Frontend Developer</span>
+          </div>
+          <div class="exp-period">2024.10 – 2025.08</div>
+        </div>
+        <ul class="bullets">
+          <li>
+            JS→TS/Next.js 마이그레이션, <code>invalidateQueries</code> 캐시
+            동기화, 모바일 터치·마우스 드래그 별점 모달, 스크롤 복원 훅 직접
+            구현.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Education &amp; Training</h2>
+      <div class="edu">
+        <div>
+          <strong>코드잇 스프린트</strong
+          ><span class="detail">프론트엔드 부트캠프 수료</span>
+        </div>
+        <div class="date">2024.10 – 2025.04</div>
+        <div>
+          <strong>이젠아카데미</strong
+          ><span class="detail">웹디자인 &amp; 웹퍼블리셔 과정 수료</span>
+        </div>
+        <div class="date">2020.06</div>
+        <div>
+          <strong>강릉원주대학교</strong
+          ><span class="detail">음악학과 피아노전공 졸업</span>
+        </div>
+        <div class="date">2015.03 – 2017.02</div>
+        <div>
+          <strong>백석예술대학교</strong
+          ><span class="detail">음악학부 피아노전공 졸업</span>
+        </div>
+        <div class="date">2013.03 – 2015.02</div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3: 트러블슈팅 (별도 PDF 분리 제출 가능) ================= -->
+    <div class="page-break"></div>
+
+    <header class="ts-header">
+      <div class="eyebrow">Troubleshooting Highlights</div>
+      <h1>트러블슈팅 하이라이트</h1>
+      <p>
+        윤혜림 · Frontend / Product Engineer — 핵심 아키텍처 &amp; 프로덕션 장애
+        대응 사례
+      </p>
+    </header>
+
+    <div class="case">
+      <div class="case-head">
+        <span class="case-no">CASE 1</span>
+        <span class="case-title">동시 요청 데이터 경합 및 DB 전송량 병목 해결</span>
+        <span class="case-meta">글로잇 · 2026</span>
+      </div>
+      <div class="case-body">
+        <span class="label label-ctx">문제</span>
+        <div>
+          다수 사용자의 동시 예약·정산 요청 시 상태 중복 갱신 위험과 전체 테이블
+          재조회로 인한 DB 전송량 병목 발생.
+        </div>
+        <span class="label label-act">해결</span>
+        <div>
+          PostgreSQL 트랜잭션 권고 잠금(<code>pg_advisory_xact_lock</code>)으로
+          동일 리소스 동시 트랜잭션을 직렬화하고, 전체 스냅샷 대신 변경분만
+          추적하는 <code>store_changes</code> 기반 증분 동기화 구조로 전환.
+        </div>
+        <span class="label label-res">결과</span>
+        <div class="res">
+          동시 요청 4건 경합 시나리오에서
+          <strong>데이터 정합성 유지 및 5xx 서버 에러 0건</strong> 검증, DB
+          네트워크 전송 부하 해소.
+        </div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <span class="case-no">CASE 2</span>
+        <span class="case-title">결제·정산 멱등성 방어 및 중복 결제 원천 차단</span>
+        <span class="case-meta">캐치랭크 · 2025–2026</span>
+      </div>
+      <div class="case-body">
+        <span class="label label-ctx">문제</span>
+        <div>
+          모바일 네트워크 불안정 및 연속 터치로 인한 Danal PG 결제, 가상계좌
+          충전(<code>NOTIURL</code>), 관리자 환불(<code>RefundModal</code>) 중복
+          요청 리스크.
+        </div>
+        <span class="label label-act">해결</span>
+        <div>
+          HTTP 응답 상태별 <code>Idempotency-Key</code> 생명주기 분기 설계:
+          5xx/타임아웃 시 기존 키를 유지해 중복 실행을 차단하고, 4xx 검증 실패
+          시에만 새 키를 발급해 정상 재시도를 허용.
+        </div>
+        <span class="label label-res">결과</span>
+        <div class="res">
+          결제·충전·환불 전 구간에서
+          <strong>네트워크 재시도로 인한 금전적 중복 처리 사고 예방</strong>.
+        </div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <span class="case-no">CASE 3</span>
+        <span class="case-title"
+          >iOS WebView 결제 복귀 Race Condition 및 엑셀 다운로드 제약 해결</span
+        >
+        <span class="case-meta">캐치랭크 · 2025–2026</span>
+      </div>
+      <div class="case-body">
+        <span class="label label-ctx">문제</span>
+        <div>
+          iOS 인앱 웹뷰에서 외부 결제 후 복귀 시 상태 초기화와 장바구니 정리가
+          충돌(Race Condition)하고, 인앱 웹뷰 정책상 Blob 기반 엑셀 다운로드가
+          차단됨.
+        </div>
+        <span class="label label-act">해결</span>
+        <div>
+          <code>removePaidItems</code> 실행 시점을 페이지 복귀 직후가 아닌 서버
+          결제 검증 콜백 완료 후로 분리. 엑셀 데이터는 Base64 인코딩 후
+          <code>OPEN_EXTERNAL_LINK</code> 브릿지로 외부 브라우저에 전달.
+        </div>
+        <span class="label label-res">결과</span>
+        <div class="res">
+          <strong>iOS 결제 복귀 시 장바구니·결제 상태 불일치 해소</strong> 및
+          모바일 환경 엑셀 다운로드 지원.
+        </div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <span class="case-no">CASE 4</span>
+        <span class="case-title"
+          >19+개 파편화된 결제·상품 코드 통합 및 비동기 폴링·API 병목
+          최적화</span
+        >
+        <span class="case-meta">캐치랭크 · 2025–2026</span>
+      </div>
+      <div class="case-body">
+        <span class="label label-ctx">문제</span>
+        <div>
+          19+개 상품 페이지마다 300~800줄의 결제 코드가 중복되어 정책 수정 시
+          사이드 이펙트 발생. 블로그 분석기 비동기 응답 역전(Stale) 및 법정동
+          API 10페이지 순차 호출 지연.
+        </div>
+        <span class="label label-act">해결</span>
+        <div>
+          공용 훅(<code>usePaymentManager</code>,
+          <code>useCartPaymentManager</code>) 및
+          <code>campaignCardConfigs</code>(29개 상품 통합)로 추상화. 재귀
+          <code>setTimeout</code> 폴링·<code>rAF</code> 보간·<code
+            >acknowledgedJobId</code
+          >
+          검증으로 Stale 응답 차단, 법정동 API <code>Promise.all</code> 병렬화
+          및 캐싱 적용.
+        </div>
+        <span class="label label-res">결과</span>
+        <div class="res">
+          <strong>중복 결제 코드 제거로 유지보수 지점 단일화</strong> 및 비동기
+          분석기 UI 상태 정합성 확보.
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

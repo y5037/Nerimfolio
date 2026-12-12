@@ -16,7 +16,7 @@ export default function Navigation() {
       <div
         className={clsx(
           "hidden fixed right-12 top-8 cursor-pointer z-[9999]",
-          "max-md:block max-md:right-6"
+          "max-md:block max-md:right-6",
         )}
         ref={outRef}
       >
@@ -35,7 +35,7 @@ export default function Navigation() {
       <div
         className={clsx(
           "fixed right-[0] writing-mode-vertical w-20 h-full bg-[rgba(0,0,0,0.2)] flex pt-[100px] gap-6 transition-transform duration-500 ease-in-out z-[100] text-gray-300",
-          isShowMenu ? "max-md:translate-x-0" : "max-md:translate-x-full"
+          isShowMenu ? "max-md:translate-x-0" : "max-md:translate-x-full",
         )}
       >
         {navLinks.map((menu, i) => {

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import FrontendDetail from "./components/frontend/DetailPage";
 import PublishingDetail from "./components/publishing/DetailPage";
 import NotFound from "@/app/not-found";
-import { frontendProject } from "@/data/home/frontend";
+import { builtFromScratchProject } from "@/data/home/frontend";
 import { publishingProject } from "@/data/home/publishing";
 
 export async function generateMetadata({
@@ -14,10 +14,10 @@ export async function generateMetadata({
 
   const project =
     type === "frontend"
-      ? frontendProject.find((p) => Number(id) === p.id)
+      ? builtFromScratchProject.find((p) => Number(id) === p.id)
       : type === "publishing"
-      ? publishingProject.find((p) => Number(id) === p.id)
-      : undefined;
+        ? publishingProject.find((p) => Number(id) === p.id)
+        : undefined;
 
   const title = project?.title;
 
@@ -50,9 +50,9 @@ export default async function ProjectDetail({
   return (
     <>
       {type === "frontend" ? (
-        <FrontendDetail type={type}/>
+        <FrontendDetail type={type} />
       ) : type === "publishing" ? (
-        <PublishingDetail type={type}/>
+        <PublishingDetail type={type} />
       ) : (
         <NotFound />
       )}

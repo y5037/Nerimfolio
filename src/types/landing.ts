@@ -8,9 +8,12 @@ export type BaseProjectData = {
   githubLink?: string;
 };
 
+export type FrontendCategory = "live_products" | "built_from_scratch";
+
 export type FrontendData = BaseProjectData & {
   logoDefaultImg: string;
   logoActiveImg: string;
+  category: FrontendCategory;
 };
 
 export type PublishingData = BaseProjectData & {
