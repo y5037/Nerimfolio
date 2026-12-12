@@ -29,7 +29,7 @@ export default function PublishingSection() {
         <div
           className={clsx(
             "flex w-max animate-slideRight md:group-hover:[animation-play-state:paused]",
-            activeIndex !== null ? "[animation-play-state:paused]" : ""
+            activeIndex !== null ? "[animation-play-state:paused]" : "",
           )}
         >
           {slideMeta.map((logo, idx) => {
@@ -41,18 +41,18 @@ export default function PublishingSection() {
                   "flex justify-center items-center w-[200px] h-[200px] mx-8 rounded-full flex-shrink-0 border border-solid border-gray-500 cursor-pointer transition-transform duration-200 ease",
                   "max-lg1050:w-[150px] max-lg1050:h-[150px]",
                   "max-xs500:w-25 max-xs500:h-25",
-                  activeIndex === null && "lg900:hover:-translate-y-3"
+                  activeIndex === null && "lg900:hover:-translate-y-3",
                 )}
                 onClick={() =>
                   setActiveIndex((prev) =>
-                    prev === uniqueKey ? null : uniqueKey
+                    prev === uniqueKey ? null : uniqueKey,
                   )
                 }
               >
                 <div
                   className={clsx(
                     "relative w-[120px] h-full object-cover",
-                    "max-lg1050:w-[100px]"
+                    "max-lg1050:w-[100px]",
                   )}
                 >
                   <Image src={logo.src} alt={`slide-${idx}`} fill />
@@ -62,7 +62,7 @@ export default function PublishingSection() {
                     onClick={(e) => e.stopPropagation()}
                     className={clsx(
                       "absolute z-10 cursor-default hidden",
-                      "md:block"
+                      "md:block",
                     )}
                   >
                     <Popup
@@ -80,7 +80,7 @@ export default function PublishingSection() {
             onClick={(e) => e.stopPropagation()}
             className={clsx(
               "fixed inset-0 z-[99999] flex items-center justify-center bg-[rgba(0,0,0,.5)]",
-              "md:hidden"
+              "md:hidden",
             )}
           >
             <Popup

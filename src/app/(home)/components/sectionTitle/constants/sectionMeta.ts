@@ -4,25 +4,28 @@ export const sectionMeta: SectionMeta[] = [
   {
     id: "ThingsIBuilt",
     title: "Things I Built",
-    tags: ["#react", "#next", "#development"],
+    tags: [
+      "#nextjs",
+      "#react",
+      "#typescript",
+      "#product_engineering",
+      "#architecture",
+    ],
   },
   {
     id: "Layouts",
     title: "Layouts",
     tags: [
-      "#php",
       "#react",
-      "#html",
-      "#css",
-      "#jQuery",
-      "#web&app",
-      "#publishing",
-      "#mark up",
+      "#responsive",
+      "#semantic_markup",
+      "#accessibility",
+      "#web_app",
     ],
   },
   {
     id: "InWords",
     title: "In Words",
-    tags: ["#velog", "#dev notes", "#log book", "#picks"],
+    tags: ["#velog", "#dev_notes", "#troubleshooting", "#log_book"],
   },
 ];
