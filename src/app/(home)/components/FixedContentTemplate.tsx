@@ -48,7 +48,7 @@ export default function FixedContentTemplate({
                 project.id === 1 && "!left-[-10px]",
                 project.id === 2 &&
                   "lg900:right-0 lg900:left-auto max-lg900:left-0",
-                project.id === 3 && "!left-[-30px]",
+                project.id === 3 && "!left-[-10px]",
               ],
         )}
       />

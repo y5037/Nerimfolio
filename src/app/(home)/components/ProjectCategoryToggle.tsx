@@ -11,13 +11,15 @@ export const FRONTEND_CATEGORIES: FrontendCategory[] = [
 type Props = {
   value: FrontendCategory;
   onChangeAction: (category: FrontendCategory) => void;
-  counts?: Partial<Record<FrontendCategory, number>>;
+  liveCount: number;
+  builtCount: number;
 };
 
 export default function ProjectCategoryToggle({
   value,
   onChangeAction,
-  counts,
+  liveCount,
+  builtCount,
 }: Props) {
   const activeIndex = FRONTEND_CATEGORIES.indexOf(value);
 
@@ -40,7 +42,7 @@ export default function ProjectCategoryToggle({
       />
       {FRONTEND_CATEGORIES.map((category) => {
         const isActive = category === value;
-        const count = counts?.[category];
+
         return (
           <button
             key={category}
@@ -56,16 +58,14 @@ export default function ProjectCategoryToggle({
             )}
           >
             {category}
-            {count !== undefined && (
-              <span
-                className={clsx(
-                  "text-xs tabular-nums max-xs500:text-[10px]",
-                  isActive ? "text-black100" : "text-gray500",
-                )}
-              >
-                {count}
-              </span>
-            )}
+            <span
+              className={clsx(
+                "text-xs tabular-nums max-xs500:text-[10px]",
+                isActive ? "text-black100" : "text-gray500",
+              )}
+            >
+              {category === "live_products" ? liveCount : builtCount}
+            </span>
           </button>
         );
       })}

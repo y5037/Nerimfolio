@@ -7,18 +7,9 @@ import {
   builtFromScratchProject,
   liveProductsProject,
 } from "@/data/home/frontend";
-import ProjectCategoryToggle, {
-  FRONTEND_CATEGORIES,
-} from "./ProjectCategoryToggle";
+import ProjectCategoryToggle from "./ProjectCategoryToggle";
 import { FrontendCategory } from "@/types/landing";
 import FixedContentTemplate from "./FixedContentTemplate";
-
-const categoryCounts = Object.fromEntries(
-  FRONTEND_CATEGORIES.map((category) => [
-    category,
-    builtFromScratchProject.filter((p) => p.category === category).length,
-  ]),
-) as Record<FrontendCategory, number>;
 
 export default function FrontendSection() {
   const [hoveredId, setHoveredId] = useState<number | null>(null);
@@ -41,7 +32,8 @@ export default function FrontendSection() {
         <ProjectCategoryToggle
           value={tabButton}
           onChangeAction={setTabButton}
-          counts={categoryCounts}
+          liveCount={liveProductsProject.length}
+          builtCount={builtFromScratchProject.length}
         />
       </div>
       <div
