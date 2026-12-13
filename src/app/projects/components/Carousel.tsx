@@ -4,31 +4,40 @@ import Image from "next/image";
 import Slider from "react-slick";
 import clsx from "clsx";
 import { customSettings } from "@/lib/constants/slickSettings";
-import { frontendProject } from "@/data/projects/frontend";
 import { ProjectData } from "@/types/projects";
-import { publishingProject } from "@/data/projects/publishing";
 import React, { useState } from "react";
 import { useClickWithoutDrag } from "../hooks/useClickWithoutDrag";
 import Skeleton from "@/components/skeleton/Skeleton";
+import {
+  frontendProjects,
+  productProjects,
+  publishingProjects,
+} from "@/data/projects";
 
 export default function Carousel({
   type,
   keyword,
 }: {
-  type: "frontend" | "publishing";
+  type: "production" | "frontend" | "publishing";
   keyword: string;
 }) {
   const [loadedMap, setLoadedMap] = useState<{ [key: number]: boolean }>({});
 
+  const isEngineeringProjects = type === "production" || type === "frontend";
+
   const projectData: ProjectData[] =
-    type === "frontend" ? frontendProject : publishingProject;
+    type === "production"
+      ? productProjects
+      : type === "frontend"
+        ? frontendProjects
+        : publishingProjects;
 
   const filteredData = keyword.trim()
     ? projectData.filter(
         (project) =>
           project.title.toLowerCase().includes(keyword.toLowerCase()) ||
           project.name.toLowerCase().includes(keyword.toLowerCase()) ||
-          project.description.toLowerCase().includes(keyword.toLowerCase())
+          project.description.toLowerCase().includes(keyword.toLowerCase()),
       )
     : projectData;
 
@@ -40,7 +49,7 @@ export default function Carousel({
     <div
       className={clsx(
         filteredData.length < 3 && "leftMode",
-        type === "frontend" && "min-h-[470px]"
+        type === "frontend" && "min-h-[470px]",
       )}
     >
       <Slider {...settings} touchMove={true} verticalSwiping={false}>
@@ -54,22 +63,24 @@ export default function Carousel({
             <div className={clsx("relative")}>
               <div
                 className={clsx(
-                  type === "frontend" && "absolute inset-0 bg-black opacity-40",
-                  "max-md:opacity-10"
+                  isEngineeringProjects &&
+                    "absolute inset-0 bg-black opacity-40",
+                  "max-md:opacity-10",
                 )}
               />
               <div
                 className={clsx(
                   "absolute z-1",
-                  type === "frontend" &&
+                  isEngineeringProjects &&
                     "bottom-7 left-[20px] right-0 break-words pr-[20px] max-md:bottom-4 max-md:left-1/2 max-md:-translate-x-1/2 max-md:pr-0 max-md:w-fit max-md:text-center",
-                  type === "publishing" && "right-[20px] top-0"
+                  type === "publishing" && "right-[20px] top-0",
                 )}
               >
                 <div
                   className={clsx(
-                    "relative w-[120px] h-[30px]",
-                    type === "publishing" && "w-[80px] h-[70px]"
+                    "relative w-[85px] h-[30px]",
+                    type === "frontend" && "w-[120px] h-[30px]",
+                    type === "publishing" && "w-[80px] h-[70px]",
                   )}
                 >
                   <Image
@@ -84,7 +95,7 @@ export default function Carousel({
                       type === "frontend" &&
                         project.id === 5 &&
                         "ml-[-8px] max-md:ml-0",
-                      type === "publishing" && project.id === 1 && "ml-[20px]"
+                      type === "publishing" && project.id === 1 && "ml-[20px]",
                     )}
                   />
                 </div>
@@ -93,7 +104,7 @@ export default function Carousel({
                     className={clsx(
                       "mt-3 font-light",
                       type === "publishing" && "hidden",
-                      type === "frontend" && "max-md:hidden"
+                      type === "frontend" && "max-md:hidden",
                     )}
                   >
                     {project.description}
@@ -108,7 +119,7 @@ export default function Carousel({
                 height={400}
                 className={clsx(
                   "rounded-xl object-cover min-h-[261px]",
-                  loadedMap[project.id] ? "opacity-100" : "opacity-0"
+                  loadedMap[project.id] ? "opacity-100" : "opacity-0",
                 )}
                 onLoad={() =>
                   setLoadedMap((prev) => ({ ...prev, [project.id]: true }))
@@ -124,7 +135,7 @@ export default function Carousel({
               <p
                 className={clsx(
                   "mt-3 mb-4 break-words font-light",
-                  type === "frontend" && "hidden max-md:block"
+                  isEngineeringProjects && "hidden max-md:block",
                 )}
               >
                 {project.description}

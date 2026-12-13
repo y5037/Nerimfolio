@@ -6,6 +6,7 @@ export interface SearchContainerProps {
 }
 
 export type ProjectContentsProps = SearchContainerProps & {
+  $production?: boolean;
   $frontend?: boolean;
   $publishing?: boolean;
 };

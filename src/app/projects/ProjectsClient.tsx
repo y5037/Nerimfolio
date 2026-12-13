@@ -15,6 +15,7 @@ export default function ProjectsClient() {
       <ContentsLayout>
         <div className={clsx("min-h-[calc(100vh-104px)]")}>
           <SearchContainer keyword={keyword} setKeyword={setKeyword} />
+          <ProjectList $production keyword={keyword} />
           <ProjectList $frontend keyword={keyword} />
           <ProjectList keyword={keyword} />
         </div>
